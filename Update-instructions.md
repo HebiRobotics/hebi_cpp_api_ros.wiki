@@ -9,7 +9,3 @@ To update the HEBI C++ API ROS package:
 - Manually open PR at https://github.com/ros/rosdistro/blob/master/kinetic/distribution.yaml; I look at other examples of open pull requests to figure out the content of the file here as we didn't have bloom generate it exactly.
 
 Currently, this should be run for kinetic.  In the future, we should add lunar and melodic.
-
-
-
-NEXT: 
