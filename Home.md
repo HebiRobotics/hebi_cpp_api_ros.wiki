@@ -1,1 +1,40 @@
 Welcome to the hebi_cpp_api_ros wiki!
+
+Release Process:
+
+If releasing for a distribution for the first time, this is slightly different; follow the bloom tutorial at http://wiki.ros.org/bloom/Tutorials/FirstTimeRelease#Releasing_Your_Packages (except I would recommend to manually make changelogs, tag, and set up the pull request at the end).
+
+If updating an existing distribution to a new release of the C++ API:
+
+- Copy in the released .tar.gz file of the released C++ API.
+- Unzip this file, keeping the directories separate for now.
+- Delete the source Eigen directory
+- Copy and paste all the source, include, and hebi C library files in (basically, all the contents except for the CMake files)
+- Look at the diff between the CMake files, and update where necessary, especially:
+  - C and C++ API version number (note, we explicitly list the C library in the ROS packaged version of CMakeLists.txt
+  - Any other changes necessary
+- Update the package.xml with the new version number
+- Update the CHANGELOG.rst file with the C++ API changelog.
+
+- Commit these files, using the changelog as the main content of the commit message
+- Run a pre-release, making sure it succeeds, using the following commands:
+```
+mkdir -p /tmp/prerelease_job
+cd /tmp/prerelease_job
+generate_prerelease_script.py \
+  https://raw.githubusercontent.com/ros-infrastructure/ros_buildfarm_config/production/index.yaml \
+  kinetic default ubuntu xenial amd64 \
+  --custom-repo \
+    hebi_cpp_api:git:https://github.com/HebiRobotics/hebi_cpp_api_ros.git:develop \
+  --level 1 \
+  --output-dir ./
+./prerelease.sh
+```
+- NOTE: This is for `kinetic`/`xenial`; also run for `melodic`/`bionic`.
+- Create a tag with the version number (e.g., `2.0.1`) on master.  Note this should be an annotated tag; you can do this locally and push to the server with:
+```
+git tag -a <version number goes here>
+<PASTE THE CONCATENATED CHANGELOGS AS THE COMMIT MESSAGE>
+git push --follow-tags
+```
+- To release to the ROS build servers, follow the steps, starting at #3, at http://wiki.ros.org/bloom/Tutorials/ReleaseCatkinPackage.  Do this for `kinetic` and `melodic`.
