@@ -1,6 +1,8 @@
 Welcome to the hebi_cpp_api_ros wiki!
 
-Release Process:
+
+[[ReleaseProcess]]
+[[PrereleaseDebugging]]
 
 If releasing for a distribution for the first time, this is slightly different; follow the bloom tutorial at http://wiki.ros.org/bloom/Tutorials/FirstTimeRelease#Releasing_Your_Packages (except I would recommend to manually make changelogs, tag, and set up the pull request at the end).
 
