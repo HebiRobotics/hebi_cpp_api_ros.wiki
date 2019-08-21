@@ -2,6 +2,7 @@ If releasing for a distribution for the first time, this is slightly different; 
 
 If updating an existing distribution to a new release of the C++ API:
 
+- Checkout a clean version of /develop
 - Copy in the released .tar.gz file of the released C++ API.
 - Unzip this file, keeping the directories separate for now.
 - Delete the source Eigen directory
