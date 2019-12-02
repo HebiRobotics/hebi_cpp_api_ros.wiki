@@ -3,7 +3,7 @@ If releasing for a distribution for the first time, this is slightly different; 
 If updating an existing distribution to a new release of the C++ API:
 
 - Checkout a clean version of /master
-- Copy in the released .tar.gz file of the released C++ API.
+- Copy in the released .tar.gz file of the released C++ API (from http://docs.hebi.us/download/cpp/)
 - Unzip this file, keeping the directories separate for now.
 - Delete the source Eigen directory
 - Copy and paste all the source, include, and hebi C library files in (basically, all the contents except for the CMake files)
