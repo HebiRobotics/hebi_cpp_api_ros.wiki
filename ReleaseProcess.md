@@ -14,6 +14,8 @@ If updating an existing distribution to a new release of the C++ API:
   - Any other changes necessary
 - Update the package.xml with the new version number
 - Update the CHANGELOG.rst file with the C++ API changelog.
+- Run catkin lint
+  - get `sudo apt install python-catkin-lint`
 
 - Commit these files, using the changelog as the main content of the commit message
 - Run a pre-release, making sure it succeeds, using the following commands:
