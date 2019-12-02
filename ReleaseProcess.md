@@ -4,7 +4,7 @@ If updating an existing distribution to a new release of the C++ API:
 
 - Checkout a clean version of /master
 - Copy in the released .tar.gz file of the released C++ API (from http://docs.hebi.us/download/cpp/)
-- Unzip this file, keeping the directories separate for now.
+- Unzip this file (`tar -xzvf <file>`), keeping the directories separate for now.
 - Delete the source Eigen directory
 - Copy and paste all the source, include, and hebi C library files in (basically, all the contents except for the CMake files)
   - Note -- you will have to manually build the 32 bit version of the HEBI C API library for now, as we discontinued official support for this prior to the last release.  This can be pasted into the lib directory.  We should email ROS devs and see if in the future we can blacklist 32 bit packages.
