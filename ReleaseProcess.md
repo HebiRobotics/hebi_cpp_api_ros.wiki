@@ -27,7 +27,7 @@ generate_prerelease_script.py \
   https://raw.githubusercontent.com/ros-infrastructure/ros_buildfarm_config/production/index.yaml \
   kinetic default ubuntu xenial amd64 \
   --custom-repo \
-    hebi_cpp_api:git:https://github.com/HebiRobotics/hebi_cpp_api_ros.git:develop \
+    hebi_cpp_api:git:https://github.com/HebiRobotics/hebi_cpp_api_ros.git:master \
   --level 1 \
   --output-dir ./
 ./prerelease.sh
