@@ -10,7 +10,7 @@ If updating an existing distribution to a new release of the C++ API:
 - Copy and paste all the source, include, and hebi C library files in (basically, all the contents except for the CMake files)
   - Note -- you will have to manually build the 32 bit version of the HEBI C API library for now, as we discontinued official support for this prior to the last release.  This can be pasted into the lib directory.  We should email ROS devs and see if in the future we can blacklist 32 bit packages.
   - To create this library, run the commands shown in the HEBI C API repo's wiki.
-- Look at the diff between the CMake files, and update where necessary, especially:
+- - Note that there are a couple of patches that must be applied/maintained; these changes are the addition of `package.xml`, updates to `CMakeLists.txt`, and updates to `hebi/CMakeLists.txt`.  Look at the diff between the CMake files, and update where necessary, especially:
   - C and C++ API version number (note, we explicitly list the C library in the ROS packaged version of CMakeLists.txt
   - Any other changes necessary
 - Update the package.xml with the new version number
