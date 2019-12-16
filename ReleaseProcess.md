@@ -28,12 +28,13 @@ generate_prerelease_script.py \
   https://raw.githubusercontent.com/ros-infrastructure/ros_buildfarm_config/production/index.yaml \
   kinetic default ubuntu xenial amd64 \
   --custom-repo \
-    hebi_cpp_api:git:https://github.com/HebiRobotics/hebi_cpp_api_ros.git:master \
+    hebi_cpp_api:git:https://github.com/HebiRobotics/hebi_cpp_api_ros.git:<your branch goes here> \
   --level 1 \
   --output-dir ./
 ./prerelease.sh
 ```
 - NOTE: This is for `kinetic`/`xenial`; also run for `melodic`/`bionic`.
+- Open a pull request back into master, and merge (rebase preferred)
 - Create a tag with the version number (e.g., `2.0.1`) on master.  Note this should be an annotated tag; you can do this locally and push to the server with:
 ```
 git tag -a <version number goes here>
