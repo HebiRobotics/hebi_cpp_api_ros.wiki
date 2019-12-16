@@ -42,4 +42,4 @@ git tag -a <version number goes here>
 git push --follow-tags
 ```
 - To release to the ROS build servers, follow the steps, starting at #3, at http://wiki.ros.org/bloom/Tutorials/ReleaseCatkinPackage.  Do this for `kinetic` and `melodic`.
-- (At the end, manually open PR.  I look at other examples of open pull requests to figure out what to do here.)
+- Manually open PR at https://github.com/ros/rosdistro/blob/master/kinetic/distribution.yaml; I look at other examples of open pull requests to figure out the content of the file here as we didn't have bloom generate it exactly.
