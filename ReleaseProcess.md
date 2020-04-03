@@ -2,7 +2,7 @@ If releasing for a distribution for the first time, this is slightly different; 
 
 If updating an existing distribution to a new release of the C++ API:
 
-- Checkout a clean version of /master
+- Checkout a clean version of /master of `hebi_cpp_api_ros`
 - Make a branch for the release version (e.g., `<username>/v3.1.0`)
 - Copy in the released .tar.gz file of the released C++ API (from http://docs.hebi.us/download/cpp/)
 - Unzip this file (`tar -xzvf <file>`), keeping the directories separate for now.
