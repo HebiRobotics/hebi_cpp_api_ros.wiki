@@ -18,6 +18,23 @@ If updating an existing distribution to a new release of the C++ API:
 - Run catkin lint
   - get `sudo apt install python-catkin-lint`
   - run `catkin_lint`
+  - Current/expected errors:
+```
+hebi_cpp_api: error: missing include_directories(${catkin_INCLUDE_DIRS})
+hebi_cpp_api: CMakeLists.txt(10): error: catkin_package() exports non-package include path
+hebi_cpp_api: CMakeLists.txt(48): error: add_library() needs missing file 'OBJECT'
+hebi_cpp_api: CMakeLists.txt(49): error: add_library() needs missing file '$<TARGET_OBJECTS:_hebic++-obj>'
+hebi_cpp_api: CMakeLists.txt(50): error: add_library() needs missing file '$<TARGET_OBJECTS:_hebic++-obj>'
+hebi_cpp_api: CMakeLists.txt(84): error: install() needs missing file '.2'
+hebi_cpp_api: CMakeLists.txt(85): error: install() needs missing file '.2.0'
+hebi_cpp_api: warning: include path 'include' is exported but not used for the build
+hebi_cpp_api: warning: file 'hebi/lib/linux_i686/libhebi.so' is executable but not installed
+hebi_cpp_api: warning: file 'hebi/lib/linux_i686/libhebi.so.2' is executable but not installed
+hebi_cpp_api: warning: file 'hebi/lib/linux_i686/libhebi.so.2.0' is executable but not installed
+hebi_cpp_api: CMakeLists.txt(23): warning: malformed argument list: hebi/CMakeLists.txt(10): expected '(' and got 'is'
+catkin_lint: checked 1 packages and found 12 problems
+catkin_lint: 3 notices have been ignored. Use -W2 to see them
+```
 
 - Commit these files, using the changelog as the main content of the commit message
 - Run a pre-release, making sure it succeeds, using the following commands:
