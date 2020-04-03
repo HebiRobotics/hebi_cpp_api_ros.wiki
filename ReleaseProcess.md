@@ -52,11 +52,7 @@ generate_prerelease_script.py \
 ```
 - NOTE: This is for `kinetic`/`xenial`; also run for `melodic`/`bionic`.
 - Open a pull request back into master, and merge (rebase preferred)
-- Create a tag with the version number (e.g., `2.0.1`) on master.  Note this should be an annotated tag; you can do this locally and push to the server with:
-```
-git tag -a <version number goes here>
-<PASTE THE CONCATENATED CHANGELOGS AS THE COMMIT MESSAGE>
-git push --follow-tags
-```
+- Create a "release" on GitHub, matching the exact tag name and style of previous releases.
+
 - To release to the ROS build servers, follow the steps, starting at #3, at http://wiki.ros.org/bloom/Tutorials/ReleaseCatkinPackage.  Do this for `kinetic` and `melodic`.
 - Manually open PR at https://github.com/ros/rosdistro/blob/master/kinetic/distribution.yaml; I look at other examples of open pull requests to figure out the content of the file here as we didn't have bloom generate it exactly.
