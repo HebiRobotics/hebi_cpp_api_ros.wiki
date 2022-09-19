@@ -4,7 +4,7 @@ If updating an existing distribution to a new release of the C++ API:
 
 - Checkout a clean version of /master of `hebi_cpp_api_ros`
 - Make a branch for the release version (e.g., `<username>/v3.1.0`)
-- Copy in the released .tar.gz file of the released C++ API (from http://docs.hebi.us/download/cpp/)
+- Copy in the released .tar.gz file of the released C++ API (from ~http://docs.hebi.us/download/cpp/~ https://hebifiles.z13.web.core.windows.net/?prefix=download/cpp/)
 - Unzip this file (`tar -xzvf <file>`), keeping the directories separate for now.
 - Delete the source Eigen directory (b/c this will be added as a ROS dependency)
 - Copy and paste all the source, include, and hebi C library files in (basically, all the contents except for the CMake files)
