@@ -12,6 +12,7 @@ If updating an existing distribution to a new release of the C++ API:
   - To create this library, run the commands shown in the HEBI C API repo's wiki.
 - - Note that there are a couple of patches that must be applied/maintained; these changes are the addition of `package.xml`, updates to `CMakeLists.txt`, and updates to `hebi/CMakeLists.txt`.  Look at the diff between the CMake files, and update where necessary, especially:
   - C and C++ API version number (note, we explicitly list the C library in the ROS packaged version of CMakeLists.txt
+  - Also update `#include` of all local files as necessary to have `hebi_cpp_api` as prefix
   - Any other changes necessary
 - Update the package.xml with the new version number
 - Update the CHANGELOG.rst file with the C++ API changelog.
