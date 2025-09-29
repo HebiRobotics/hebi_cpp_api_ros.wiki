@@ -1,9 +1,47 @@
-## Update with latest HEBI C++ API
+## Updating with the Latest HEBI C++ API
 
-Once the HEBI C++ API is released and ready, go to https://github.com/HebiRobotics/HEBI-Core-Cpp/actions/workflows/update-hebi-cpp-api-ros.yml and "Run workflow" with default options -- 'develop' and blank for version (this takes in the version from VERSION file). This action should create a PR in this repository. Test it locally and then merge.
+Once the HEBI C++ API is released and ready, go to [this workflow](https://github.com/HebiRobotics/HEBI-Core-Cpp/actions/workflows/update-hebi-cpp-api-ros.yml) and click **“Run workflow”** with the default options:  
+- Branch: `develop`  
+- Version: leave blank (it will use the value from the `VERSION` file).  
 
-## Release process to ROS 2 Index
+This action will create a PR in this repo. Test the changes locally, and if everything works, go ahead and merge.  
 
-Refer https://docs.ros.org/en/jazzy/How-To-Guides/Releasing/Subsequent-Releases.html
+---
 
-Follow the same instructions to release across all supported ROS 2 distos -- Humble, Jazzy, Kilted
+## Release Process to ROS 2 Index
+
+To release, you need to be listed as a maintainer in the [`rosdistro`](https://github.com/ros/rosdistro) repo for the HEBI Robotics org. Currently, Hariharan and Chris are the maintainers.  
+
+📖 Reference: [ROS 2 Release Guide](https://docs.ros.org/en/jazzy/How-To-Guides/Releasing/Subsequent-Releases.html)  
+
+These steps assume you already have the dependencies installed and a Bloom PAT token set up. If not, follow the reference link first.  
+
+> **Note:** Even though I added credentials to `~/.config/bloom`, Bloom still asked for them once during the process. After that, it stopped asking.  
+
+### Steps  
+
+1. **Update the changelog**  
+   ```bash
+   catkin_generate_changelog
+   ```
+   - Only edit the entries under the Forthcoming section.
+   - Pull in details from the C++ changelogs for more context.
+
+2. **Prepare the release**
+   ```bash
+   catkin_prepare_release --bump {major|minor|patch}
+   ```
+   Or specify directly:
+   ```bash
+   catkin_prepare_release --version VERSION
+   ```
+
+3. **Run the release for each ROS 2 distro**
+   ```bash
+   bloom-release --rosdistro humble hebi_cpp_api
+   bloom-release --rosdistro jazzy hebi_cpp_api
+   bloom-release --rosdistro kilted hebi_cpp_api
+   bloom-release --rosdistro rolling hebi_cpp_api
+   ```
+
+If everything works, you’ll see PRs show up in the `rosdistro` repo. If something breaks, fix it and rerun the steps.
