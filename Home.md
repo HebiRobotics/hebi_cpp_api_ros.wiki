@@ -6,6 +6,8 @@ Once the HEBI C++ API is released and ready, go to [this workflow](https://githu
 
 This action will create a PR in this repo. Test the changes locally, and if everything works, go ahead and merge.  
 
+Then, create a release in this repo using the change logs from the C++ API.
+
 ---
 
 ## Release Process to ROS 2 Index
