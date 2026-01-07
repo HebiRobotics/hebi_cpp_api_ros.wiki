@@ -28,6 +28,7 @@ These steps assume you already have the dependencies installed and a Bloom PAT t
    ```
    - Only edit the entries under the Forthcoming section.
    - Pull in details from the C++ changelogs for more context.
+   - Commit the changes
 
 2. **Prepare the release**
    ```bash
