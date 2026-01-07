@@ -46,6 +46,6 @@ These steps assume you already have the dependencies installed and a Bloom PAT t
    bloom-release --rosdistro rolling hebi_cpp_api
    ```
 
-For the username of the PR step, use HebiRobotics, and for the token, use the one listed in 1Password under "ROS2 Release Bloom Token PAT".  We need to update this token to use @cwbollinger or add @iamtesch as a maintainer on the ROS2's rosdistro repo to enable this to fully work; otherwise, manually follow the remaining steps to open the PR using the PR link from the Bloom output and the description from the bloom output. 
+For the username of the PR step, use HebiRobotics, and for the token, use the one listed in 1Password under "ROS2 Release Bloom Token PAT".
 
 If everything works, you’ll see PRs show up in the `rosdistro` repo. If something breaks, fix it and rerun the steps.
